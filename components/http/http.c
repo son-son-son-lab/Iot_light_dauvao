@@ -4,7 +4,7 @@
 #include "esp_err.h"
 #include "esp_http_client.h"
 
-#include "light_http.h"
+#include "http.h"
 
 static const char *TAG_HTTP = "light_http";
 

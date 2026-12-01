@@ -32,11 +32,4 @@ menu "Light IoT Configuration"
         int "HTTP timeout (ms)"
         default 5000
 
-    config LIGHT_POST_INTERVAL_MS
-        int "Interval between HTTP POSTs (ms)"
-        default 2000
-        range 500 60000
-        help
-            Cam bien doc moi 500 ms, nhung chi gui len server theo chu ky nay.
-
 endmenu

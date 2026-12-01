@@ -12,7 +12,7 @@
 #include "esp_err.h"
 #include "nvs_flash.h"
 
-#include "wifi_sta.h"
+#include "wifi.h"
 
 static EventGroupHandle_t s_wifi_event_group;
 

@@ -1,12 +1,16 @@
 idf_component_register(
     SRCS
         "main.c"
-        "wifi_sta.c"
-        "i2c_bus.c"
-        "bh1750.c"
-        "light_http.c"
+        "../components/wifi/wifi.c"
+        "../components/I2C bus/i2c_bus.c"
+        "../components/bh1750/bh1750.c"
+        "../components/http/http.c"
     INCLUDE_DIRS
         "."
+        "../components/wifi"
+        "../components/I2C bus"
+        "../components/bh1750"
+        "../components/http"
     PRIV_REQUIRES
         nvs_flash
         esp_wifi

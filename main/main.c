@@ -8,10 +8,10 @@
 #include "driver/i2c_master.h"
 #include "nvs_flash.h"
 
-#include "wifi_sta.h"
+#include "wifi.h"
 #include "i2c_bus.h"
 #include "bh1750.h"
-#include "light_http.h"
+#include "http.h"
 
 // Log tag
 static const char *TAG_SENSOR = "BH1750";
@@ -46,14 +46,6 @@ void app_main(void)
 
     ESP_ERROR_CHECK_WITHOUT_ABORT(bh1750_init(dev_handle));
 
-    // So lan doc giua 2 lan gui HTTP POST
-    // CONFIG_LIGHT_POST_INTERVAL_MS la thoi gian gui HTTP POST, BH1750_MEASURE_INTERVAL_MS la thoi gian doc du lieu tu BH1750
-    int post_every = CONFIG_LIGHT_POST_INTERVAL_MS / BH1750_MEASURE_INTERVAL_MS;
-    if (post_every < 1) {
-        post_every = 1;
-    }
-    int cycle = 0;
-
     while (1)
     {
         // Doc du lieu tu BH1750
@@ -65,11 +57,8 @@ void app_main(void)
             ESP_LOGI(TAG_SENSOR, "Raw Data: %d | Illuminance: %.2f lux", raw, lux);
             printf("{\"status\":\"OK\",\"lux\":%.2f}\n", lux);
 
-            // Gui du lieu lux len server bang HTTP POST moi 'post_every' lan doc du lieu tu BH1750
-            if (++cycle >= post_every) {
-                cycle = 0;
-                light_http_post_lux(lux);   // loi chi duoc log, khong dung chuong trinh
-            }
+            // Gui moi gia tri lux doc duoc len server
+            light_http_post_lux(lux);   // loi chi duoc log, khong dung chuong trinh
         }
         else
         {
