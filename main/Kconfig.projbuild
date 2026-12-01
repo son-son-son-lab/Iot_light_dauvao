@@ -1,0 +1,42 @@
+menu "Light IoT Configuration"
+
+    config LIGHT_WIFI_SSID
+        string "WiFi SSID"
+        default "1"
+        help
+            Ten mang WiFi ma ESP32 se ket noi.
+
+    config LIGHT_WIFI_PASSWORD
+        string "WiFi Password"
+        default "1"
+        help
+            Mat khau WiFi (WPA2-PSK).
+
+    config LIGHT_WIFI_MAX_RETRY
+        int "Maximum WiFi connect retry"
+        default 5
+
+    config LIGHT_SERVER_URL
+        string "Server URL"
+        default "http://0.0.0.0:8000/api/readings"
+        help
+            Dia chi endpoint POST cua server.py.
+
+    config LIGHT_DEVICE_ID
+        string "Device ID"
+        default "esp32-bh1750-01"
+        help
+            Gia tri truong device_id gui len server.
+
+    config LIGHT_HTTP_TIMEOUT_MS
+        int "HTTP timeout (ms)"
+        default 5000
+
+    config LIGHT_POST_INTERVAL_MS
+        int "Interval between HTTP POSTs (ms)"
+        default 2000
+        range 500 60000
+        help
+            Cam bien doc moi 500 ms, nhung chi gui len server theo chu ky nay.
+
+endmenu
