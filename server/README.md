@@ -8,7 +8,7 @@ ESP32 (BH1750) --WiFi, HTTP POST--> server.py (may tinh) --> PostgreSQL (cung ma
 
 # 1. Cai PostgreSQL
 
--`brew install postgresql@16 && brew services start postgresql@16`
+-`brew install postgresql@18 && brew services start postgresql@18`
 
 
 # 2. Tao user + database (1 lan)
